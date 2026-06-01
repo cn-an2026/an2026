@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>毕业寄语 | 致我最爱的同学们</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(145deg, #fef9f0 0%, #fff4e8 100%);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+        }
+        .book-container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 255, 245, 0.92);
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        .image-section {
+            width: 100%;
+            height: 260px;
+            overflow: hidden;
+            background: #f1e7db;
+        }
+        .image-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s ease;
+            display: block;
+        }
+        .content-section {
+            padding: 2rem 2rem 1.8rem;
+            background: #ffffffd9;
+            min-height: 380px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .message-text {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: #2c241a;
+            font-weight: 450;
+            white-space: pre-wrap;
+        }
+        .message-text .special-line {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            letter-spacing: 2px;
+            font-size: 1.25rem;
+        }
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid #ffdfb8;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+        .nav-buttons { display: flex; gap: 0.8rem; }
+        .nav-btn {
+            background: #fbe9d2;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #7a4c2c;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Inter', sans-serif;
+        }
+        .nav-btn:hover:not(:disabled) {
+            background: #ffdbb5;
+            transform: translateY(-2px);
+        }
+        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .page-indicator {
+            font-size: 0.9rem;
+            font-weight: 500;
+            background: #fff4e8;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            color: #b45f2b;
+        }
+        .dots { display: flex; gap: 10px; }
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: #e2cfb5;
+            border-radius: 50%;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .dot.active { width: 24px; background-color: #c97e3a; border-radius: 12px; }
+        @media (max-width: 700px) {
+            .content-section { padding: 1.5rem; }
+            .message-text { font-size: 1rem; }
+            .image-section { height: 200px; }
+        }
+        .fade-in { animation: fadeSlide 0.35s ease-out; }
+        @keyframes fadeSlide {
+            0% { opacity: 0; transform: translateY(8px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+<div class="book-container" id="app">
+    <div class="image-section">< img id="pageImage" alt="校园回忆"></div>
+    <div class="content-section">
+        <div class="message-text" id="messageText"></div>
+        <div class="navigation">
+            <div class="nav-buttons">
+                <button class="nav-btn" id="prevBtn"><i class="fas fa-chevron-left"></i> 上一页</button>
+                <button class="nav-btn" id="nextBtn">下一页 <i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="page-indicator" id="pageIndicator">第1/8页</div>
+            <div class="dots" id="dotsContainer"></div>
+        </div>
+    </div>
+</div>
+<script>
+    const pagesData = [
+        { text: `我都记在心里\n大家可能觉得\n我简直是管天管地管空气\n但以后\n老师再也不会这样了\n你们一定要好好爱自己`, img: "https://images.pexels.com/photos/5212344/teacher-and-students-in-classroom-2021-09-03-06-07-21-utc.jpg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop", alt: "老师关爱学生" },
+        { text: `你们经常抱怨\n食堂难吃\n校服难看\n读书很苦很累\n但等毕业后\n你会发现\n校园是你无法触及的\n美好回忆`, img: "https://images.pexels.com/photos/6994668/young-people-eating-in-school-cafeteria-2021-09-03-06-35-26-utc.jpg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop", alt: "校园食堂与青春记忆" },
+        { text: `同学们\n你们即将毕业\n请记住\n成绩\n不代表一切\n无论平凡还是优秀\n在老师心中\n你们都是最棒的`, img: "https://images.pexels.com/photos/267885/pexels-photo-267885.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop", alt: "毕业典礼与鼓励" },
+        { text: `苦海有涯\n而学无涯\n条条大路通罗马\n读书是最好一条路`, img: "https://images.pexels.com/photos/7714653/library-bookshelves-with-ladder-2021-12-06-11-43-41-utc.jpg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop", alt: "浩瀚书海" },
+        { text: `时光荏苒，毕业在即\n愿你带着满满的收获\n踏上新的人生征程\n愿你\n扬帆起航，驶向未来\n青春不散场`, img: "https://images.pexels.com/photos/160107/graduation-ceremony-graduates-university-success-160107.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop", alt: "毕业快乐" },
+        { text: `日出日落\n月圆月缺\n期待再次\n相聚的欢愉`, img: "https://images.pexels.com/photos/1619317/sunrise-dawn-dusk-sunset-1619317.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop", alt: "日出日落" },
+        { text: `我\n最\n爱\n的\n同学们啊\n我期待的\n所有喜悦\n都来自于未来的你们`, img: "https://images.pexels.com/photos/4145190/teacher-writing-on-whiteboard-2021-08-26-13-09-01-utc.jpg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop", alt: "老师的深情" },
+        { text: `最后 祝你们\n所遇比良善\n所行是坦途`, img: "https://images.pexels.com/photos/262354/pexels-photo-262354.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop", alt: "坦途" }
+    ];
+    const fallbackImg = "https://picsum.photos/id/104/800/500";
+    let currentPage = 0;
+    const totalPages = pagesData.length;
+    const imageEl = document.getElementById('pageImage');
+    const messageContainer = document.getElementById('messageText');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const pageIndicatorSpan = document.getElementById('pageIndicator');
+    const dotsContainer = document.getElementById('dotsContainer');
+
+    function escapeHtml(str) { return str.replace(/[&<>]/g, function(m) { if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m; }); }
+    function formatTextToHtml(rawText) {
+        let lines = rawText.split('\n');
+        let html = '';
+        for(let i=0;i<lines.length;i++){
+            let line = lines[i].trim();
+            if(line==="") html += '<br>';
+            else {
+                if(line.includes("最") && line.includes("爱") && line.length<=12) html += `<span class="special-line">${escapeHtml(line)}</span><br>`;
+                else html += escapeHtml(line) + '<br>';
+            }
+        }
+        return `<div>${html}</div>`;
+    }
+    function updatePage() {
+        const page = pagesData[currentPage];
+        messageContainer.style.opacity = '0';
+        setTimeout(() => {
+            messageContainer.innerHTML = formatTextToHtml(page.text);
+            messageContainer.classList.add('fade-in');
+            setTimeout(() => messageContainer.classList.remove('fade-in'), 350);
+            messageContainer.style.opacity = '1';
+        }, 30);
+        const newImg = page.img;
+        const tempImg = new Image();
+        tempImg.onload = () => { imageEl.style.opacity = '0'; setTimeout(()=>{ imageEl.src = newImg; imageEl.alt = page.alt; imageEl.style.opacity='1'; },80); };
+        tempImg.onerror = () => { imageEl.style.opacity='0'; setTimeout(()=>{ imageEl.src=fallbackImg; imageEl.style.opacity='1';},80); };
+        tempImg.src = newImg;
+        prevBtn.disabled = (currentPage===0);
+        nextBtn.disabled = (currentPage===totalPages-1);
+        pageIndicatorSpan.innerText = `第${currentPage+1} / ${totalPages}页`;
+        dotsContainer.innerHTML = '';
+        for(let i=0;i<totalPages;i++){
+            let dot = document.createElement('span');
+            dot.classList.add('dot');
+            if(i===currentPage) dot.classList.add('active');
+            dot.addEventListener('click', (function(idx){ return function(){ if(idx!==currentPage){ currentPage=idx; updatePage(); } }; })(i));
+            dotsContainer.appendChild(dot);
+        }
+    }
+    prevBtn.onclick = () => { if(currentPage>0){ currentPage--; updatePage(); } };
+    nextBtn.onclick = () => { if(currentPage<totalPages-1){ currentPage++; updatePage(); } };
+    window.addEventListener('keydown', (e) => { if(e.key==='ArrowLeft') prevBtn.onclick(); else if(e.key==='ArrowRight') nextBtn.onclick(); });
+    let touchStartX=0;
+    document.querySelector('.book-container').addEventListener('touchstart', e=>{ touchStartX=e.changedTouches[0].screenX; });
+    document.querySelector('.book-container').addEventListener('touchend', e=>{ let delta=e.changedTouches[0].screenX-touchStartX; if(Math.abs(delta)>40) delta>0 ? prevBtn.onclick() : nextBtn.onclick(); });
+    updatePage();
+    imageEl.onerror = function(){ this.src = fallbackImg; };
+</script>
+</body>
+</html>
